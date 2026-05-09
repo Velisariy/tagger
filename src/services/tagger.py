@@ -53,15 +53,16 @@ class TaggerService:
         logger.info("Initializing TaggerService")
 
     def _download_model_files(self, model_repo: str) -> tuple:
+        config = get_config()
         csv_path = huggingface_hub.hf_hub_download(
             model_repo,
             LABEL_FILENAME,
-            token=get_config().HF_TOKEN if hasattr(get_config(), 'HF_TOKEN') else None,
+            token=config.HF_TOKEN or None,
         )
         model_path = huggingface_hub.hf_hub_download(
             model_repo,
             MODEL_FILENAME,
-            token=get_config().HF_TOKEN if hasattr(get_config(), 'HF_TOKEN') else None,
+            token=config.HF_TOKEN or None,
         )
         return csv_path, model_path
 
